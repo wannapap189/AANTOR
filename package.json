@@ -1,0 +1,10 @@
+{
+  "name": "aan-tor-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "check": "node --check dist/app.js && node --check dist/data.js && node --test test/catalog.test.mjs"
+  }
+}

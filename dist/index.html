@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="อ่านต่อ — เริ่มจากเรื่องที่สนใจ ไปต่อกับสิ่งที่อยากรู้ หนังสือดิจิทัลจาก 8 แบรนด์ พร้อมเล่มอ่านฟรี ฉบับเจาะลึก แคตตาล็อก และคอร์สเรียน">
+  <meta name="theme-color" content="#174c3c">
+  <title>อ่านต่อ — เริ่มจากเรื่องที่สนใจ</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="describedby" type="text/plain" href="./llms.txt">
+  <link rel="alternate" type="text/markdown" href="./library.md" title="ข้อมูลห้องสมุด อ่านต่อ">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+  <div class="demo-bar">หน้าร้านตัวอย่างสำหรับดูดีไซน์ · ชื่อหนังสือและปกเป็นตัวอย่าง · ยังไม่เปิดรับชำระเงิน</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="#/" aria-label="อ่านต่อ หน้าแรก"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 6h8c3 0 4 2 4 4v17c0-3-2-4-5-4H5V6Z"/><path d="M27 6h-6c-3 0-4 2-4 4v17c0-3 2-4 5-4h5V6Z"/></svg></span><span><span class="logo-th">อ่านต่อ<span class="logo-dot">.</span></span><span class="logo-en">AANTOR / DIGITAL BOOKS</span></span></a>
+      <form id="global-search" class="search-box" role="search"><label class="sr-only" for="search-input">ค้นหาหนังสือหรือเรื่องที่สนใจ</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search-input" type="search" placeholder="ค้นหาหนังสือ เรื่องที่สนใจ หรือแบรนด์" autocomplete="off"><button type="submit" aria-label="ค้นหา">ค้นหา</button></form>
+      <div class="header-actions"><a class="icon-button" href="#/library?tab=saved" aria-label="รายการที่สนใจ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></a><a class="button button-ghost" href="#/library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v16H4zM14 5l5-1 3 15-5 1z"/></svg><span>ห้องสมุดของฉัน</span></a></div>
+    </div>
+    <nav class="main-nav" aria-label="เมนูหลัก"><div class="nav-inner"><a class="nav-link" href="#/" data-nav="home">ค้นพบ</a><a class="nav-link" href="#/catalog" data-nav="catalog">หมวดหนังสือ</a><a class="nav-link" href="#/catalog?access=free" data-nav="free">อ่านฟรี</a><a class="nav-link" href="#/catalog?format=catalog" data-nav="catalogs">แคตตาล็อก</a><a class="nav-link" href="#/catalog?format=course" data-nav="courses">คอร์สเรียน</a><a class="nav-link" href="#/brands" data-nav="brands">แบรนด์ของเรา</a></div></nav>
+  </header>
+  <main id="main-content" class="app-main" tabindex="-1"></main>
+  <footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><a class="brand-logo" href="#/">อ่านต่อ.</a><p>เริ่มจากเรื่องที่สนใจ<br>ไปต่อกับสิ่งที่อยากรู้</p></div><div><h3>ค้นพบเรื่องใหม่</h3><div class="footer-links"><a href="#/catalog">หนังสือทั้งหมด</a><a href="#/catalog?access=free">เริ่มอ่านฟรี</a><a href="#/brands">แบรนด์ของเรา</a></div></div><div><h3>พื้นที่ของคุณ</h3><div class="footer-links"><a href="#/library">ห้องสมุดของฉัน</a><a href="#/library?tab=saved">รายการที่สนใจ</a><a href="#/help">ช่วยเหลือและวิธีใช้งาน</a></div></div><div class="footer-note"><span>8 แบรนด์ · หลากความสนใจ</span><p>หนังสือ แคตตาล็อก และการเรียนรู้<br>จากธุรกิจของเราโดยตรง</p></div></div><div class="container footer-bottom">© 2026 อ่านต่อ · Front end ตัวอย่าง ข้อมูลการเปิดอ่านและรายการที่สนใจเก็บเฉพาะในเบราว์เซอร์นี้</div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="container section">กรุณาเปิด JavaScript เพื่อค้นหาและเลือกอ่านหนังสือ</div></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
