@@ -145,7 +145,8 @@ ${sections("###")}
 const outputs={'dist/library.md':catalog,'dist/llms.txt':llms,'dist/llms-full.txt':full,'llms.txt':llms,'llms-full.txt':full}
 for(const [path,content] of Object.entries(outputs)){
   const file=new URL('../'+path,import.meta.url)
-  const expected=content.trimEnd()+'\n'
+  // Static hosts may serve plain text without a charset. Signal UTF-8 to browsers.
+  const expected='\uFEFF'+content.trimEnd()+'\n'
   if(process.argv.includes('--check')){
     if((await readFile(file,'utf8')).replaceAll('\r\n','\n')!==expected)throw Error('Run npm run docs to refresh '+path)
   }else await writeFile(file,expected)

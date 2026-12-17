@@ -1,4 +1,4 @@
-# MEE REWARDS — คู่มือเว็บไซต์และรายการสาธารณะ
+﻿# MEE REWARDS — คู่มือเว็บไซต์และรายการสาธารณะ
 
 > [หน้าแรก](https://aan-tor-library.enjoyableheath1.chatgpt.site/) · [สารบัญสำหรับ AI](https://aan-tor-library.enjoyableheath1.chatgpt.site/llms.txt) · [GitHub](https://github.com/wannapap189/AANTOR)
 

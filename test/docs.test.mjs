@@ -9,9 +9,19 @@ import {campaigns,live,landing} from '../dist/lead-campaigns.js'
 import {programs,rateFor} from '../dist/affiliate-model.js'
 
 const file=name=>new URL('../'+name,import.meta.url)
-const read=name=>readFileSync(file(name),'utf8').replaceAll('\r\n','\n')
+const read=name=>readFileSync(file(name),'utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')
 const base='https://aan-tor-library.enjoyableheath1.chatgpt.site/'
 const short=read('dist/llms.txt'), full=read('dist/llms-full.txt')
+
+test('Thai guides are recognizable as UTF-8 on static hosts without a charset header',()=>{
+  for(const name of ['llms.txt','llms-full.txt','dist/llms.txt','dist/llms-full.txt','dist/library.md']){
+    const bytes=readFileSync(file(name))
+    assert.equal(bytes.subarray(0,3).toString('hex'),'efbbbf',name)
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes)
+    assert.match(text,/^# /)
+    assert.match(text,/[\u0e01-\u0e5b]/)
+  }
+})
 
 test('published and GitHub guides match the public data',()=>{
   execFileSync(process.execPath,[fileURLToPath(file('scripts/generate-library-docs.mjs')),'--check'])
