@@ -1,10 +1,12 @@
 {
-  "name": "aan-tor-storefront",
-  "version": "1.0.0",
+  "name": "mee-rewards-storefront",
+  "version": "2.2.2",
   "private": true,
   "type": "module",
   "scripts": {
+    "docs": "node scripts/generate-library-docs.mjs",
+    "docs:check": "node scripts/generate-library-docs.mjs --check",
     "dev": "node server.mjs",
-    "check": "node --check dist/app.js && node --check dist/data.js && node --test test/catalog.test.mjs"
+    "check": "node --check dist/market.js && node --check dist/library.js && node --check dist/pdf-reader.js && node --check dist/faith.js && node --check dist/smartgift.js && node --check dist/affiliate.js && node --check dist/affiliate-model.js && node --check dist/lead.js && node --check dist/lead-campaigns.js && node --check dist/commission-rates.js && node --test test/*.test.mjs"
   }
 }

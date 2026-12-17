@@ -1,0 +1,103 @@
+const {chromium}=require('playwright')
+const {pathToFileURL}=require('node:url')
+const {resolve}=require('node:path')
+const fs=require('node:fs')
+const assert=require('node:assert/strict')
+
+const base=process.env.MEE_BASE||'http://127.0.0.1:4298/'
+async function run(){
+ const browser=await chromium.launch({channel:'chrome'})
+ const {campaigns,live,landing}=await import('../dist/lead-campaigns.js')
+ try{
+  for(const width of [390,1340]){
+   const ctx=await browser.newContext({viewport:{width,height:844},hasTouch:true,locale:'th-TH',permissions:['clipboard-read','clipboard-write']})
+   const page=await ctx.newPage(),errors=[]
+   page.on('pageerror',e=>errors.push(e.message))
+   page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+   page.setDefaultTimeout(6500)
+   const select=s=>page.locator(s).first()
+   const goto=async(dest,s)=>{await page.goto(base+dest);await select(s).waitFor()}
+   for(const c of campaigns.filter(x=>live(x))){
+    await goto(landing(c),'.lead-feature')
+    await page.waitForFunction(t=>document.querySelector('h1')?.textContent===t,c.title)
+    assert.equal(await page.locator('.lead-mini').count(),3)
+    assert.equal(await page.locator('.lead .shop-rail a').count(),8)
+    assert.ok(await select('.lead-source').innerText().then(t=>t.includes(c.code)))
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth||!!Array.from(document.querySelectorAll('svg')).find(s=>s.textContent.includes('undefined'))),false)
+    const others=await page.locator('.lead-mini').evaluateAll(nodes=>nodes.map(n=>n.hash))
+    assert.ok(others.every(link=>link.includes('from=network')&&!link.includes('/'+c.oa+'?')))
+    if(c.kind==='book')assert.ok((await select('.lead-action a').getAttribute('href')).includes('#/reader/'+c.book+'?lead='+c.key))
+   }
+   await goto('#/books','a[href="#/claim"]')
+   await select('a[href="#/claim"]').tap()
+   await select('#offer-code input').fill(' sg01 ')
+   await select('#offer-code button').tap()
+   await select('[data-savebook="smartgift-free"]').tap()
+   assert.equal(await select('[data-savebook="smartgift-free"]').getAttribute('aria-pressed'),'true')
+   await select('.lead-action a').tap()
+   await select('.reading-sheet').waitFor()
+   for(let i=0;i<8;i++){
+    const next=select('.turn-page a.primary')
+    const url=await next.getAttribute('href')
+    await next.tap()
+    if(!url.includes('/reader/'))break
+    await page.waitForURL('**/'+url)
+   }
+   await select('#discover').waitFor()
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'discover')
+   await select('.lead-mini').tap()
+   await page.waitForURL(/from=network/)
+   await goto('#/claim/smartgift?code=SG02','#gift-copy')
+   await select('#gift-copy').tap()
+   await select('.lead-emphasis').waitFor()
+   assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/SG02/)
+   await goto('#/claim/smartgift?code=SG03','#gift-budget')
+   await select('[name=units]').fill('100')
+   assert.match(await select('#gift-budget output').innerText(),/95\.00/)
+   await select('[name=units]').fill('0')
+   assert.match(await select('#gift-budget output').innerText(),/ตรวจ/)
+   await goto('#/claim/muplace?code=MP02','.lead-action a')
+   await select('.lead-action a').tap()
+   await page.waitForURL('**/#/prayer')
+   await goto('#/claim/muku?code=SG01','#offer-code')
+   assert.match(await page.locator('h1').innerText(),/ไม่พบ/)
+   await goto('#/claim/smartgift?code=SG00','#offer-code')
+   await page.waitForFunction(()=>document.querySelector('h1')?.textContent.includes('สิ้นสุด'))
+   assert.deepEqual(errors,[])
+   console.log('PASS',width,'OA + keyword / campaigns / first action / reader / recommendations / sample draft / budget / service / wrong OA / expiry')
+   if(process.argv[2]){
+    const files=resolve(process.argv[2])
+    await page.goto(pathToFileURL(resolve(files,'MEE-Commission-Planner.html')).href)
+    assert.equal(await page.locator('#rows article').count(),29)
+    await select('input.sale').fill('100')
+    await select('input.cost').fill('90')
+    assert.equal(await select('.profit').innerText(),'-5.00')
+    await select('input.rate').fill('5.25')
+    assert.equal(await select('.profit').innerText(),'4.75')
+    const dl=page.waitForEvent('download')
+    await select('#export').click()
+    const file=await dl
+    const content=fs.readFileSync(await file.path(),'utf8')
+    const rows=JSON.parse(content.split('MEE_RATES = ')[1])
+    const expected=JSON.parse(JSON.stringify(globalThis.MEE_RATES||await import('../dist/commission-rates.js').then(()=>globalThis.MEE_RATES)))
+    expected.smartgift[0][2]=5.25
+    assert.deepEqual(rows,expected)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+    await page.goto(pathToFileURL(resolve(files,'MEE-LINE-OA.html')).href)
+    assert.equal(await page.locator('#brand option').count(),8)
+    await select('#oa').fill('@example')
+    await select('#list button').click()
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'https://line.me/R/oaMessage/%40example/?SG01')
+    await select('button.primary').click()
+    assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/claim\/smartgift\?code=SG01/)
+    await select('#brand').selectOption('muplace')
+    assert.equal(await select('#oa').inputValue(),'')
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+    assert.deepEqual(errors,[])
+    console.log('PASS',width,'owner files / rate-only JS export / OA copy / no auto-send')
+   }
+   await ctx.close()
+  }
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,215 @@
+# MEE REWARDS — คู่มือเว็บไซต์และรายการสาธารณะ
+
+> [หน้าแรก](https://aan-tor-library.enjoyableheath1.chatgpt.site/) · [สารบัญสำหรับ AI](https://aan-tor-library.enjoyableheath1.chatgpt.site/llms.txt) · [GitHub](https://github.com/wannapap189/AANTOR)
+
+MEE REWARDS เป็นเว็บสาธิตภาษาไทยสำหรับร้านในเครือ 8 ร้าน อ่าน E-book สะสมแต้ม แลกรางวัล และลองแนะนำสินค้าได้ในเว็บเดียวกัน AANTOR เป็นชื่อเดิมที่ยังอยู่ในที่อยู่เว็บและที่เก็บโค้ด
+
+## วิธีสะสมแต้มและแลกรางวัล
+
+1. เปิด [สะสมแต้ม](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/earn) เพื่อดูวิธีทดลองรับแต้มจากร้านในเครือ แต้มจากหลายร้านรวมกันได้
+2. ทุก 25 แต้มเปลี่ยนเป็น 1 MEE Point ตัวอย่างเช่น SmartGift 15 แต้มรวมกับ MUKU 10 แต้ม ได้ 1 MEE Point ส่วนที่ยังไม่ครบ 25 แต้มยกไปสะสมต่อ
+3. เลือก [รางวัล](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/rewards) ตรวจคะแนนที่ใช้และเงื่อนไขก่อนกดยืนยัน จากนั้นดู [คูปอง](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/coupons) และ [กระเป๋าคะแนน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/wallet)
+
+การทดลองเก็บข้อมูลในเบราว์เซอร์ของผู้ใช้ ลิงก์ที่แชร์เปิดหน้าเดียวกันได้ แต่จะไม่ส่งบัญชี ยอดคะแนน คูปอง ชั้นหนังสือ หรือไฟล์ PDF ส่วนตัวไปให้ผู้รับ
+
+## ร้านค้าและบริการ
+
+- [SmartGift Thailand](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/store/smartgift) · ของขวัญองค์กร
+  เลือกชุดต้อนรับทีม สมุดโลโก้ หรือของขวัญสำหรับลูกค้า ระบุรุ่น จำนวน และงบที่ต้องการเพื่อเตรียมคำขอราคา
+- [MUKU](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/store/muku) · ผลิตภัณฑ์ทำความสะอาด
+  เลือกผลิตภัณฑ์ดูแลมือและพื้นผิวสำหรับบ้าน ร้านอาหาร และธุรกิจบริการ พร้อมคู่มือการจัดระบบความสะอาด
+- [MUJEEN](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/store/mujeen) · เทพเจ้าและศิลปะแห่งศรัทธา
+  ชมสี่หูห้าตา กุมารฟาไฉ เทพเซียนพนัน และเหม่งซึ้ง คู่เทพประตู ผ่านผลงานและเรื่องเล่าจาก MUJEEN
+- [MANTRALO](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/store/mantralo) · สมาธิและจักระ
+  เริ่มต้นฝึกสมาธิในจังหวะของตัวเอง เลือกอ่านคู่มือหรือสำรวจคอร์สจักระ 12 บทเรียน
+- [MUPLACE](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/store/muplace) · ฝากไหว้ที่วิหารเซียนมันตระสยาม
+  ฝากไหว้ออนไลน์ที่วิหารเซียนมันตระสยาม จังหวัดปทุมธานี ทีม MUJEEN ช่วยประสานวัน เวลา และเครื่องสักการะกับทางวิหาร
+- [USB Thailand](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/store/usb) · แฟลชไดรฟ์และอุปกรณ์จัดเก็บข้อมูล
+  เทียบความจุแฟลชไดรฟ์สำหรับแจกเอกสาร งานสัมมนา และสื่อประชาสัมพันธ์ของธุรกิจ
+- [MAVO](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/store/mavo) · โทนเนอร์และงานพิมพ์
+  เรียนรู้การตรวจรุ่นเครื่องพิมพ์และเลือกโทนเนอร์ให้ตรงรุ่น พร้อมแนวทางเริ่มขายให้ลูกค้าองค์กร
+- [Etohcols](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/store/etohcols) · วัตถุดิบและงานจัดซื้อ
+  คู่มือสำหรับจัดซื้อเอทานอล อ่านเอกสารคุณภาพ เปรียบเทียบต้นทุนและวางแผนจัดส่งสำหรับกิจการ
+
+### การติดต่อร้าน
+
+- [SmartGift Thailand](https://aan-tor-library.enjoyableheath1.chatgpt.site/smartgift.html) เลือกรุ่น จำนวน และตัวเลือกงานพิมพ์ เตรียมคำขอราคา แล้วส่งให้ร้านตรวจสอบก่อนสั่งผลิต
+- MUJEEN รวม mujeen.com และ mujeen.co.th ในร้านเดียว ชมภาพผลงานของแบรนด์และเปิดหนังสือเกี่ยวกับความเชื่อ
+- [MUPLACE](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/prayer) เตรียมข้อความฝากไหว้ที่วิหารเซียนมันตระสยาม ส่งข้อความเองทาง LINE @mujeen และรอยืนยันวัน เวลา เครื่องสักการะ และค่าใช้จ่ายจากทีมงาน
+
+## ของสมนาคุณและกิจกรรมจาก LINE OA
+
+เปิดลิงก์ที่ได้รับจากร้าน หรือเลือกบัญชีร้านและกรอกรหัสที่ [หน้ารับของ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim) แต่ละโพสต์หรือโฆษณาอาจมีรหัสต่างกัน รหัสใช้เลือกเนื้อหาเท่านั้น การขอสินค้าหรือบริการต้องรอร้านยืนยัน
+
+- [SmartGift Thailand · SG01 · เตรียมแบบโลโก้ก่อนสั่งผลิต](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/smartgift?code=SG01)
+  เช็กไฟล์โลโก้ สี และตำแหน่งพิมพ์ให้พร้อมก่อนส่งแบบให้ร้าน
+- [SmartGift Thailand · SG02 · ขอตัวอย่างชุดต้อนรับพนักงาน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/smartgift?code=SG02)
+  คัดลอกข้อความด้านล่างไปส่งให้ทีม SmartGift ตรวจสอบรุ่นและจำนวนที่มี
+- [SmartGift Thailand · SG03 · เครื่องมือคำนวณงบของขวัญ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/smartgift?code=SG03)
+  กรอกงบรวมกับจำนวนผู้รับ เพื่อดูว่างบต่อชุดเหลือเท่าไรหลังกันค่าใช้จ่ายอื่น
+- [SmartGift Thailand · SG04 · แคตตาล็อกของขวัญองค์กร](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/smartgift?code=SG04)
+  เปรียบเทียบของขวัญแต่ละแบบ แล้วเลือกรุ่นไปขอราคากับ SmartGift
+- [SmartGift Thailand · SG05 · เตรียมแบบโลโก้ก่อนสั่งผลิต](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/smartgift?code=SG05)
+  ไล่เช็กไฟล์โลโก้ สี และตำแหน่งพิมพ์ตามคู่มือจากโพสต์
+- [MUJEEN · MU01 · เริ่มรู้จักเรื่องราวแห่งศรัทธา](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/mujeen?code=MU01)
+  เปิดอ่านเรื่องราวความเชื่อและศิลปะแห่งศรัทธาผ่านผลงานของ MUJEEN
+- [MUPLACE · MP01 · ฝากไหว้ที่วิหารเซียนมันตระสยาม](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/muplace?code=MP01)
+  อ่านสิ่งที่ควรเตรียมก่อนฝากไหว้ที่วิหารเซียนมันตระสยาม แล้วเขียนข้อความได้ในเว็บนี้
+- [MUPLACE · MP02 · ฝากไหว้ที่วิหารเซียนมันตระสยาม](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/muplace?code=MP02)
+  เตรียมข้อความได้ฟรี แล้วส่งให้ทีมงานยืนยันรอบและค่าใช้จ่ายด้วยตัวเอง
+- [MANTRALO · MN01 · เริ่มต้นรู้จักจักระและสมาธิ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/mantralo?code=MN01)
+  ใช้เวลาสั้น ๆ ทำความรู้จักจักระทั้ง 7 และเริ่มฝึกสังเกตตัวเอง
+- [MUKU · MK01 · เริ่มต้นดูแลมือและพื้นผิวในกิจการ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/muku?code=MK01)
+  สำรวจจุดที่ควรดูแลในร้านและจัดงานทำความสะอาดให้เป็นขั้นตอน
+- [MAVO · MV01 · รู้จักโทนเนอร์และการตรวจรุ่นเครื่อง](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/mavo?code=MV01)
+  ดูตำแหน่งชื่อรุ่นเครื่องพิมพ์และเตรียมข้อมูลก่อนสั่งโทนเนอร์
+- [Etohcols · ET01 · ทำความรู้จักเอทิลแอลกอฮอล์](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/etohcols?code=ET01)
+  ทำความรู้จักวัตถุดิบและคำถามที่ควรเตรียมก่อนขอข้อมูลจากผู้ขาย
+- [USB Thailand · US01 · ขอข้อมูลและตัวอย่างแฟลชไดรฟ์](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/claim/usb?code=US01)
+  เตรียมข้อความเพื่อสอบถามรุ่นตัวอย่างกับ USB Thailand ให้ร้านยืนยันเงื่อนไขและจำนวนที่มี
+
+## MEE Affiliate และโปรแกรมชวนเพื่อน
+
+- [แนะนำสินค้า](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/partner) เลือกสินค้าและช่องทาง แล้วคัดลอกลิงก์หรือใช้ QR ผู้รับส่งลิงก์สรุปกลับให้ผู้แนะนำบันทึกงานในเบราว์เซอร์เดิม
+- [ตรวจอัตรา](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/partner?tab=rates) และ [กติกา](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/partner?tab=terms) อัตราด้านล่างเป็นตัวอย่างรายสินค้า คิดค่าคอมมิชชันเป็นเงินบาทจากยอดสุทธิที่เข้าเกณฑ์ การคืนหรือยกเลิกมีผลต่อยอดที่นำมาคำนวณ
+- [ชวนเพื่อน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/partner?tab=invite) ทดลองรับคนละ 25 แต้มจากใบเสร็จแรกของเพื่อนใหม่เมื่อผู้ชวนเปิดลิงก์ยืนยัน แต้มนี้แยกจากค่าคอมมิชชัน
+
+### SmartGift Thailand · ของขวัญองค์กร
+
+ฐานคำนวณตัวอย่างใช้ยอดสินค้าตามใบเสนอราคาหลังหักส่วนลด เมื่อลูกค้าชำระครบ
+
+- [สมุดโน้ตพิมพ์โลโก้](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/smartgift?choice=note) · 15%
+- [ชุดต้อนรับพนักงาน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/smartgift?choice=kit) · 20%
+- [แฟลชไดรฟ์มาสคอต](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/smartgift?choice=usb) · 12%
+
+### MUJEEN · องค์เทพและงานศิลป์
+
+ฐานคำนวณตัวอย่างใช้ยอดผลงานของ MUJEEN ที่ลูกค้ารับมอบแล้ว
+
+- [สี่หูห้าตา](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/mujeen?choice=sihuhata) · 20%
+- [กุมารฟาไฉ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/mujeen?choice=kuman) · 18%
+- [เทพเซียนพนัน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/mujeen?choice=immortal) · 15%
+- [เหม่งซึ้ง คู่เทพประตู](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/mujeen?choice=menshen) · 25%
+
+### MUPLACE · ฝากไหว้ที่วิหารเซียนมันตระสยาม
+
+ฐานคำนวณตัวอย่างใช้เฉพาะค่าบริการประสานงานที่ตกลงกัน ไม่รวมเงินทำบุญ ค่าเครื่องสักการะ หรือของถวาย
+
+- [ค่าประสานงานฝากไหว้ที่วิหารเซียนมันตระสยาม](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/muplace?choice=prayer) · 15%
+
+### MEE REWARDS · E-book ฉบับพิเศษ
+
+ฐานคำนวณตัวอย่างใช้เฉพาะยอดซื้อหนังสือด้วยเงิน ไม่รวมการเปิดตัวอย่าง เล่มฟรี หรือการใช้คะแนนและคูปอง
+
+- [เทพเจ้า ความเชื่อ และศิลปะแห่งศรัทธา](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/books?choice=mujeen-paid) · 40%
+- [เลือกวัตถุดิบและวางแผนจัดซื้อเอทานอล](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/books?choice=etohcols-paid) · 35%
+- [วางแผนของขวัญองค์กร ตั้งแต่งบถึงส่งมอบ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/books?choice=smartgift-paid) · 40%
+- [จัดระบบความสะอาดและวางแผนธุรกิจสุขอนามัย](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/books?choice=muku-paid) · 35%
+- [เริ่มอาชีพขายโทนเนอร์อย่างเป็นขั้นตอน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/books?choice=mavo-paid) · 45%
+- [จักระทั้ง 7 กับเวลาที่มีให้ตัวเอง](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/books?choice=mantralo-paid) · 40%
+- [เตรียมคำฝากไหว้กับ MUPLACE](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/books?choice=muplace-paid) · 35%
+- [คืนที่เสียงเคาะไม่ยอมหยุด](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/books?choice=horror-comic) · 45%
+- [เรื่องเล่าหลังเที่ยงคืน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/books?choice=horror-short) · 50%
+- [รวมเรื่องหลอนจากวงเล่าเรื่อง](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/books?choice=horror-collection) · 50%
+
+### MUKU · ผลิตภัณฑ์ดูแลความสะอาด
+
+ฐานคำนวณตัวอย่างใช้ยอดผลิตภัณฑ์ดูแลมือและพื้นผิวที่ส่งมอบแล้ว
+
+- [ผลิตภัณฑ์ดูแลมือ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/muku?choice=hand) · 18%
+- [ผลิตภัณฑ์ดูแลพื้นผิว](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/muku?choice=surface) · 15%
+- [ชุดผลิตภัณฑ์ดูแลมือ 2 ขวด](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/muku?choice=pair) · 22%
+
+### MANTRALO · คอร์สสมาธิและจักระ
+
+ฐานคำนวณตัวอย่างใช้ค่าเรียนของผู้สมัครที่ชำระครบ ยกเว้นบทนำและสิทธิ์เรียนฟรี
+
+- [คอร์สจักระ 12 บทเรียน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/mantralo?choice=course) · 35%
+- [เวิร์กช็อปสมาธิด้วยเสียง](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/mantralo?choice=sound) · 30%
+- [คอร์สสมาธิสำหรับผู้เริ่มต้น](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/mantralo?choice=retreat) · 25%
+
+### USB Thailand · แฟลชไดรฟ์สำหรับองค์กร
+
+ฐานคำนวณตัวอย่างใช้ยอดแฟลชไดรฟ์ที่ส่งมอบแล้วหลังหักส่วนลด
+
+- [แฟลชไดรฟ์โลหะ 64 GB](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/usb?choice=drive64) · 8%
+- [แฟลชไดรฟ์สั่งทำ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/usb?choice=custom) · 12%
+
+### MAVO · โทนเนอร์และอุปกรณ์งานพิมพ์
+
+ฐานคำนวณตัวอย่างใช้ยอดตลับที่ลูกค้ารับแล้ว หักรายการคืนหรือยกเลิก
+
+- [โทนเนอร์สำหรับสำนักงาน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/mavo?choice=toner) · 10%
+- [ชุดโทนเนอร์สำหรับร้านค้า](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/mavo?choice=pack) · 12%
+
+### Etohcols · งานจัดซื้อวัตถุดิบ
+
+ฐานคำนวณตัวอย่างใช้ยอดวัตถุดิบตามคำสั่งซื้อที่ตรวจรับและชำระครบแล้ว
+
+- [คำสั่งซื้อวัตถุดิบสำหรับธุรกิจ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/promote/etohcols?choice=order) · 8%
+
+## ชั้น E-book
+
+เลือกอ่านฉบับฟรีหรือดูตัวอย่างฉบับพิเศษ ใช้คูปองทดลองเพื่อเปิดอ่านหน้าที่เหลือได้ใน [ชั้นของฉัน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/library) คอร์สเปิดได้เฉพาะบทนำ หมวดเตรียมสอบ ก.พ. เป็นแบบฝึกที่จัดทำขึ้นเอง
+
+### [ธุรกิจและอาชีพ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/books?category=business)
+
+- [ทำความรู้จักเอทิลแอลกอฮอล์](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/etohcols-free) · Etohcols · อ่านฟรี · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/etohcols-free)
+  ทำความเข้าใจประเด็นที่ควรพิจารณาเมื่อเริ่มเลือกวัตถุดิบเอทานอลสำหรับธุรกิจ
+- [เลือกวัตถุดิบและวางแผนจัดซื้อเอทานอล](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/etohcols-paid) · Etohcols · อ่านตัวอย่าง · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/etohcols-paid)
+  เชื่อมความรู้เรื่องชนิด ความเข้มข้น เอกสารคุณภาพ ต้นทุน และการจัดส่งกับการวางแผนจัดซื้อ
+- [เตรียมแบบโลโก้ก่อนสั่งผลิต](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/smartgift-free) · SmartGift Thailand · อ่านฟรี · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/smartgift-free)
+  สำรวจข้อมูลและสิ่งที่ควรเตรียมก่อนนำโลโก้ไปใช้กับของขวัญองค์กร
+- [วางแผนของขวัญองค์กร ตั้งแต่งบถึงส่งมอบ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/smartgift-paid) · SmartGift Thailand · อ่านตัวอย่าง · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/smartgift-paid)
+  มองภาพรวมการเลือกของขวัญให้เหมาะกับผู้รับ วัสดุ บรรจุภัณฑ์ งบประมาณ และแผนส่งมอบ
+- [แคตตาล็อกของขวัญองค์กร](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/smartgift-catalog) · SmartGift Thailand · แคตตาล็อก · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/smartgift-catalog)
+  ค้นหาแนวทางเลือกรุ่นของขวัญ ตั้งแต่ชุดต้อนรับพนักงาน สมุดโน้ตพิมพ์โลโก้ ไปจนถึงแฟลชไดรฟ์มาสคอต
+- [เริ่มต้นดูแลมือและพื้นผิวในกิจการ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/muku-free) · MUKU · อ่านฟรี · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/muku-free)
+  รู้จักหัวข้อพื้นฐานในการเลือกผลิตภัณฑ์และจัดระบบความสะอาดสำหรับกิจการ
+- [จัดระบบความสะอาดและวางแผนธุรกิจสุขอนามัย](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/muku-paid) · MUKU · อ่านตัวอย่าง · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/muku-paid)
+  สำรวจการจัดระบบในร้านอาหารและธุรกิจบริการ พร้อมหัวข้อการวางแผนต้นทุนและเริ่มจำหน่ายผลิตภัณฑ์
+- [รู้จักโทนเนอร์และการตรวจรุ่นเครื่อง](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/mavo-free) · MAVO · อ่านฟรี · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/mavo-free)
+  เริ่มรู้จักสินค้าและการตรวจรุ่นเครื่อง ก่อนต่อยอดไปสู่การขายโทนเนอร์
+- [เริ่มอาชีพขายโทนเนอร์อย่างเป็นขั้นตอน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/mavo-paid) · MAVO · อ่านตัวอย่าง · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/mavo-paid)
+  สำรวจเส้นทางตั้งแต่เลือกสินค้าและตั้งราคา ไปจนถึงหาลูกค้าบริษัท ร้านค้า และดูแลหลังการขาย
+
+### [ศรัทธาและวัฒนธรรม](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/books?category=faith)
+
+- [เริ่มรู้จักเรื่องราวแห่งศรัทธา](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/mujeen-free) · MUJEEN · อ่านฟรี · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/mujeen-free)
+  ชวนสังเกตสีหน้า มือ และฐานขององค์สี่หูห้าตา กุมารฟาไฉ และเทพเซียนพนันจาก MUJEEN
+- [เทพเจ้า ความเชื่อ และศิลปะแห่งศรัทธา](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/mujeen-paid) · MUJEEN · อ่านตัวอย่าง · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/mujeen-paid)
+  ชวนมองความหมายขององค์ศิลป์ผ่านสี่หูห้าตา กุมารฟาไฉ และเหม่งซึ้ง คู่เทพประตูของ MUJEEN
+
+### [ฝากไหว้ที่วิหาร](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/books?category=places)
+
+- [ฝากไหว้ที่วิหารเซียนมันตระสยาม](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/muplace-free) · MUPLACE · อ่านฟรี · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/muplace-free)
+  เริ่มต้นฝากไหว้กับ MUPLACE ตั้งแต่เลือกวันจนถึงสอบถามผลหลังพิธี
+- [เตรียมคำฝากไหว้กับ MUPLACE](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/muplace-paid) · MUPLACE · อ่านตัวอย่าง · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/muplace-paid)
+  ตัวอย่างข้อความและรายการตรวจสอบก่อนยืนยันรอบฝากไหว้ที่วิหารเซียนมันตระสยาม
+
+### [สมาธิและการดูแลใจ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/books?category=mind)
+
+- [เริ่มต้นรู้จักจักระและสมาธิ](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/mantralo-free) · MANTRALO · อ่านฟรี · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/mantralo-free)
+  เริ่มทำความรู้จักจักระและสมาธิ พร้อมเปิดพื้นที่ให้การหยุดพักและสังเกตตัวเองในชีวิตประจำวัน
+- [จักระทั้ง 7 กับเวลาที่มีให้ตัวเอง](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/mantralo-paid) · MANTRALO · อ่านตัวอย่าง · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/mantralo-paid)
+  ค่อย ๆ เรียนรู้เรื่องที่สนใจให้ลึกขึ้น ผ่านแนวคิดและแบบฝึกสำหรับการให้เวลากับตัวเอง
+- [คอร์สจักระ 12 บทเรียน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/mantralo-course) · MANTRALO · บทนำคอร์ส · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/mantralo-course)
+  เรียนรู้ต่ออย่างเป็นลำดับ ในจังหวะที่เหมาะกับคุณ ลองเปิดบทนำเรื่องการสังเกตตัวเอง
+
+### [การ์ตูนผีและเรื่องหลอน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/books?category=horror)
+
+- [คืนที่เสียงเคาะไม่ยอมหยุด](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/horror-comic) · หอสมุดรวมเรื่องหลอน · อ่านตัวอย่าง · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/horror-comic)
+  แนวการ์ตูนผีสำหรับผู้ที่อยากลองเปิดอ่านเรื่องหลอนผ่านภาพและเรื่องเล่า
+- [เรื่องเล่าหลังเที่ยงคืน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/horror-short) · หอสมุดรวมเรื่องหลอน · อ่านตัวอย่าง · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/horror-short)
+  แนวเรื่องสั้นชวนขนลุก สำหรับเลือกอ่านความหลอนทีละเรื่อง
+- [รวมเรื่องหลอนจากวงเล่าเรื่อง](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/horror-collection) · หอสมุดรวมเรื่องหลอน · อ่านตัวอย่าง · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/horror-collection)
+  แนวรวมเรื่องหลอนสำหรับผู้อ่านที่อยากเก็บเรื่องเล่าไว้อ่านทั้งชุด
+
+### [เตรียมสอบ ก.พ.](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/books?category=exam)
+
+- [ฝึกคิดร้อยละ เตรียมสอบ ก.พ.](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/book/exam-plan) · เตรียมสอบ ก.พ. · อ่านฟรี · [เปิดอ่าน](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/reader/exam-plan)
+  ทบทวนวิธีคิดและลองทำโจทย์ร้อยละ 2 ข้อพร้อมเฉลย เป็นแบบฝึกที่เรียบเรียงขึ้นใหม่
+
+## ขอบเขตการทดลอง
+
+เว็บไซต์นี้ไม่มีระบบหลังบ้าน ไม่มีการยืนยันตัวตนหรือซิงก์บัญชีข้ามเครื่อง รางวัล ราคา การขอสินค้า การจอง และสถานะรับเงินเป็นตัวอย่าง ไม่มีการรับชำระ ออกสิทธิ์จริง หรือรับประกันรายได้ ดู [คำถามที่พบบ่อย](https://aan-tor-library.enjoyableheath1.chatgpt.site/#/help) สำหรับวิธีใช้เพิ่มเติม

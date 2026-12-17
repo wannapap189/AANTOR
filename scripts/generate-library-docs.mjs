@@ -1,123 +1,152 @@
-import { writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { categories, brands, books } from '../dist/data.js';
+import {readFile,writeFile} from 'node:fs/promises'
+import {categories, publishers, books} from '../dist/data.js'
+import {stores,byStore,RATE} from '../dist/rewards-data.js'
+import {chapters} from '../dist/chapters.js'
+import {campaigns,landing,live} from '../dist/lead-campaigns.js'
+import {programs,rateFor,bonus} from '../dist/affiliate-model.js'
 
-const canonicalUrl = 'https://aan-tor-library.enjoyableheath1.chatgpt.site';
-const brandById = new Map(brands.map(brand => [brand.id, brand]));
-const categoryById = new Map(categories.map(category => [category.id, category]));
-const formatNames = { ebook: 'หนังสือดิจิทัล', catalog: 'แคตตาล็อก', course: 'คอร์สเรียน' };
-const genreNames = { comic: 'การ์ตูนผี', short: 'เรื่องสั้น', collection: 'รวมเรื่องหลอน' };
+const base='https://aan-tor-library.enjoyableheath1.chatgpt.site/'
+const repository='https://github.com/wannapap189/AANTOR'
+const to=path=>base+'#/'+path
+const active=campaigns.filter(c=>live(c))
+const detailedRates=programs.map(p=>{
+  const choices=p.choices.map(([id,name])=>
+    `- [${name}](${to('promote/'+p.key+'?choice='+encodeURIComponent(id))}) · ${rateFor(p.key,id)}%`)
+  return `### ${p.brand} · ${p.name}\n\nฐานคำนวณตัวอย่างใช้${p.basis}\n\n${choices.join('\n')}`
+}).join('\n\n')
+const list=books.map(b=>{
+  const brand=publishers.find(x=>x.id===b.brand)
+  if(!brand||!chapters[b.id]||!categories.some(c=>c.id===b.category))throw Error(b.id)
+  const kind=b.format==='course'?'บทนำคอร์ส':b.format==='catalog'?'แคตตาล็อก':b.access==='free'?'อ่านฟรี':'อ่านตัวอย่าง'
+  return {category:b.category,line:`- [${b.title}](${to('book/'+b.id)}) · ${brand.name} · ${kind} · [เปิดอ่าน](${to('reader/'+b.id)})\n  ${b.description}`}
+})
+const llms=`# MEE REWARDS
 
-for (const book of books) {
-  if (!brandById.has(book.brand) || !categoryById.has(book.category)) {
-    throw new Error(`Unknown brand or category in inventory item: ${book.id}`);
-  }
-  if (book.sample !== true || book.price !== null) {
-    throw new Error(`Update the documentation's sample-only scope before publishing real inventory: ${book.id}`);
-  }
+> หน้าสมาชิก ร้านค้าในเครือ และชั้น E-book ในเว็บไซต์เดียวกัน สะสมครบ ${RATE} แต้มได้ 1 MEE Point และเก็บเศษแต้มข้ามร้านได้
+
+เว็บสาธิตภาษาไทย สมาชิก คะแนน คูปอง รางวัล ราคา ค่าคอมมิชชัน และรายการหนังสือเป็นตัวอย่างในเบราว์เซอร์ ไม่มีการจ่ายเงิน ออกสิทธิ์จริง หรือรับผู้ขายภายนอก
+
+## อ่านข้อมูลโดยไม่ต้องเปิดแอป
+
+- [คู่มือฉบับละเอียด](${base}llms-full.txt) รวมข้อมูลร้าน กิจกรรม LINE OA อัตราคอมมิชชันตัวอย่าง และรายการ E-book
+- [รายการ E-book แยกตามหมวด](${base}library.md) ชื่อเรื่อง คำแนะนำ และลิงก์เปิดอ่านใน MEE REWARDS
+
+## สมาชิก
+
+- [หน้าแรก](${base})
+- [ร้านค้าในเครือ](${to('stores')})
+- [แลกรางวัล](${to('rewards')})
+- [ดีลพิเศษ](${to('deals')})
+- [สะสมแต้ม](${to('earn')})
+- [กระเป๋าคะแนน](${to('wallet')})
+- [คูปองของฉัน](${to('coupons')})
+- [ภารกิจ](${to('missions')})
+- [คำถามที่พบบ่อย](${to('help')})
+
+## ร้านค้าและบริการ
+
+${stores.map(s=>`- [${s.name}](${to('store/'+s.id)}) · ${s.topic}`).join('\n')}
+
+MUJEEN รวม mujeen.com และ mujeen.co.th ในร้านเดียว แสดงผลงานของ MUJEEN ได้แก่ สี่หูห้าตา กุมารฟาไฉ เทพเซียนพนัน และเหม่งซึ้ง คู่เทพประตู
+
+- [เตรียมข้อความฝากไหว้ที่วิหารเซียนมันตระสยาม](${to('prayer')}) ผ่าน MUPLACE ผู้ใช้ส่งข้อความเองทาง LINE @mujeen ต้องรอทีมงานยืนยันวัน เวลา และค่าใช้จ่าย
+- [SmartGift เลือกรุ่นและขอราคา](${base}smartgift.html)
+
+## MEE Affiliate
+
+- [ผู้แนะนำสินค้า](${to('partner')}) เลือกแคมเปญ สร้างลิงก์หรือ QR และตรวจงานสาธิต
+- [เทียบอัตรารายสินค้า](${to('partner?tab=rates')}) เปอร์เซ็นต์และยอดเป็นบาทเป็นตัวอย่าง ไม่มีการรับประกันรายได้
+- [แนะนำ SmartGift](${to('promote/smartgift')}) เลือกรุ่นก่อนส่งต่อหน้าขอราคา
+- [ชวนเพื่อนใหม่](${to('partner?tab=invite')}) สาธิตโบนัสจากใบเสร็จแรกและการส่งลิงก์ยืนยันกลับ
+- [กติกาและรอบจ่ายตัวอย่าง](${to('partner?tab=terms')}) งานและรอบจ่ายเก็บในเครื่อง ไม่มีการโอนเงินจริง
+
+## รับของจากกิจกรรม
+
+- [ใช้รหัสจาก LINE](${to('claim')}) ดูหนังสือฟรี เครื่องมือ บริการ และตัวอย่างสินค้าของร้านที่ร่วมกิจกรรมในเครือ แล้วเลือกดูสิ่งที่สนใจจากร้านอื่น
+${active.filter(c=>['SG01','MP01'].includes(c.code)).map(c=>`- [${byStore(c.oa).name} · ${c.title}](${base+landing(c)}) ตัวอย่างรหัส ${c.code}`).join('\n')}
+
+ลิงก์ตัวอย่างใช้เลือกเนื้อหาสาธารณะ การขอสินค้าหรือบริการต้องได้รับการยืนยันจากร้านโดยตรง
+
+## E-book
+
+- [เลือก E-book](${to('books')}) เปิดอ่านและคั่นหน้าใน MEE REWARDS หรืออ่าน PDF ที่เลือกจากเครื่องโดยไม่อัปโหลดไฟล์
+- [ชั้น E-book ของฉัน](${to('library')})
+- [เฉพาะเล่มฟรี](${to('books?access=free')})
+- [หมวดเตรียมสอบ ก.พ.](${to('books?category=exam')}) แบบฝึกที่จัดทำขึ้นเอง
+- [หอสมุดรวมเรื่องหลอน](${to('books?category=horror')})
+- [คอร์ส MANTRALO](${to('course')}) เปิดได้เฉพาะบทนำ
+
+เนื้อหาเป็นฉบับสาธิต เล่มพิเศษเปิดหน้าแรกได้ฟรีและใช้คูปองทดลองเพื่ออ่านหน้าที่เหลือในชั้นของฉัน
+
+## Optional
+
+- [ซอร์สโค้ด MEE REWARDS](${repository}) โครงการฝั่งลูกค้าบน GitHub ในชื่อเดิม AANTOR
+
+`
+
+const sections=heading=>categories.map(c=>`${heading} [${c.name}](${to('books?category='+c.id)})\n\n${list.filter(x=>x.category===c.id).map(x=>x.line).join('\n')}`).join('\n\n')
+const catalog=`# E-book ใน MEE REWARDS
+
+[เปิดชั้นหนังสือ](${to('books')}) · [หน้าแรก](${base})
+
+หนังสือและแคตตาล็อกตัวอย่าง ${books.filter(b=>b.format!=='course').length} รายการ พร้อมบทนำคอร์ส MANTRALO ยังไม่มีไฟล์ต้นฉบับเต็มหรือการซื้อขายจริง
+
+${sections("##")}
+`
+const full=`# MEE REWARDS — คู่มือเว็บไซต์และรายการสาธารณะ
+
+> [หน้าแรก](${base}) · [สารบัญสำหรับ AI](${base}llms.txt) · [GitHub](${repository})
+
+MEE REWARDS เป็นเว็บสาธิตภาษาไทยสำหรับร้านในเครือ ${stores.length} ร้าน อ่าน E-book สะสมแต้ม แลกรางวัล และลองแนะนำสินค้าได้ในเว็บเดียวกัน AANTOR เป็นชื่อเดิมที่ยังอยู่ในที่อยู่เว็บและที่เก็บโค้ด
+
+## วิธีสะสมแต้มและแลกรางวัล
+
+1. เปิด [สะสมแต้ม](${to('earn')}) เพื่อดูวิธีทดลองรับแต้มจากร้านในเครือ แต้มจากหลายร้านรวมกันได้
+2. ทุก ${RATE} แต้มเปลี่ยนเป็น 1 MEE Point ตัวอย่างเช่น SmartGift 15 แต้มรวมกับ MUKU 10 แต้ม ได้ 1 MEE Point ส่วนที่ยังไม่ครบ ${RATE} แต้มยกไปสะสมต่อ
+3. เลือก [รางวัล](${to('rewards')}) ตรวจคะแนนที่ใช้และเงื่อนไขก่อนกดยืนยัน จากนั้นดู [คูปอง](${to('coupons')}) และ [กระเป๋าคะแนน](${to('wallet')})
+
+การทดลองเก็บข้อมูลในเบราว์เซอร์ของผู้ใช้ ลิงก์ที่แชร์เปิดหน้าเดียวกันได้ แต่จะไม่ส่งบัญชี ยอดคะแนน คูปอง ชั้นหนังสือ หรือไฟล์ PDF ส่วนตัวไปให้ผู้รับ
+
+## ร้านค้าและบริการ
+
+${stores.map(s=>`- [${s.name}](${to('store/'+s.id)}) · ${s.topic}\n  ${s.about}`).join('\n')}
+
+### การติดต่อร้าน
+
+- [SmartGift Thailand](${base}smartgift.html) เลือกรุ่น จำนวน และตัวเลือกงานพิมพ์ เตรียมคำขอราคา แล้วส่งให้ร้านตรวจสอบก่อนสั่งผลิต
+- MUJEEN รวม mujeen.com และ mujeen.co.th ในร้านเดียว ชมภาพผลงานของแบรนด์และเปิดหนังสือเกี่ยวกับความเชื่อ
+- [MUPLACE](${to('prayer')}) เตรียมข้อความฝากไหว้ที่วิหารเซียนมันตระสยาม ส่งข้อความเองทาง LINE @mujeen และรอยืนยันวัน เวลา เครื่องสักการะ และค่าใช้จ่ายจากทีมงาน
+
+## ของสมนาคุณและกิจกรรมจาก LINE OA
+
+เปิดลิงก์ที่ได้รับจากร้าน หรือเลือกบัญชีร้านและกรอกรหัสที่ [หน้ารับของ](${to('claim')}) แต่ละโพสต์หรือโฆษณาอาจมีรหัสต่างกัน รหัสใช้เลือกเนื้อหาเท่านั้น การขอสินค้าหรือบริการต้องรอร้านยืนยัน
+
+${active.map(c=>`- [${byStore(c.oa).name} · ${c.code} · ${c.title}](${base+landing(c)})\n  ${c.note}`).join('\n')}
+
+## MEE Affiliate และโปรแกรมชวนเพื่อน
+
+- [แนะนำสินค้า](${to('partner')}) เลือกสินค้าและช่องทาง แล้วคัดลอกลิงก์หรือใช้ QR ผู้รับส่งลิงก์สรุปกลับให้ผู้แนะนำบันทึกงานในเบราว์เซอร์เดิม
+- [ตรวจอัตรา](${to('partner?tab=rates')}) และ [กติกา](${to('partner?tab=terms')}) อัตราด้านล่างเป็นตัวอย่างรายสินค้า คิดค่าคอมมิชชันเป็นเงินบาทจากยอดสุทธิที่เข้าเกณฑ์ การคืนหรือยกเลิกมีผลต่อยอดที่นำมาคำนวณ
+- [ชวนเพื่อน](${to('partner?tab=invite')}) ทดลองรับคนละ ${bonus} แต้มจากใบเสร็จแรกของเพื่อนใหม่เมื่อผู้ชวนเปิดลิงก์ยืนยัน แต้มนี้แยกจากค่าคอมมิชชัน
+
+${detailedRates}
+
+## ชั้น E-book
+
+เลือกอ่านฉบับฟรีหรือดูตัวอย่างฉบับพิเศษ ใช้คูปองทดลองเพื่อเปิดอ่านหน้าที่เหลือได้ใน [ชั้นของฉัน](${to('library')}) คอร์สเปิดได้เฉพาะบทนำ หมวดเตรียมสอบ ก.พ. เป็นแบบฝึกที่จัดทำขึ้นเอง
+
+${sections("###")}
+
+## ขอบเขตการทดลอง
+
+เว็บไซต์นี้ไม่มีระบบหลังบ้าน ไม่มีการยืนยันตัวตนหรือซิงก์บัญชีข้ามเครื่อง รางวัล ราคา การขอสินค้า การจอง และสถานะรับเงินเป็นตัวอย่าง ไม่มีการรับชำระ ออกสิทธิ์จริง หรือรับประกันรายได้ ดู [คำถามที่พบบ่อย](${to('help')}) สำหรับวิธีใช้เพิ่มเติม
+`
+
+const outputs={'dist/library.md':catalog,'dist/llms.txt':llms,'dist/llms-full.txt':full,'llms.txt':llms,'llms-full.txt':full}
+for(const [path,content] of Object.entries(outputs)){
+  const file=new URL('../'+path,import.meta.url)
+  const expected=content.trimEnd()+'\n'
+  if(process.argv.includes('--check')){
+    if((await readFile(file,'utf8')).replaceAll('\r\n','\n')!==expected)throw Error('Run npm run docs to refresh '+path)
+  }else await writeFile(file,expected)
 }
-
-const text = value => String(value ?? '').replace(/\r\n?/g, '\n').trim();
-const tableCell = value => text(value).replace(/\|/g, '\\|').replace(/\n/g, ' ');
-const route = path => `${canonicalUrl}/#/${path}`;
-
-const lines = [
-  '# AANTOR (อ่านต่อ) — ข้อมูลหน้าร้านหนังสือดิจิทัล',
-  '',
-  '> เริ่มจากเรื่องที่สนใจ ไปต่อกับสิ่งที่อยากรู้',
-  '',
-  `เว็บไซต์หลัก: [AANTOR (อ่านต่อ)](${canonicalUrl}/)`,
-  '',
-  `AANTOR (อ่านต่อ) เป็น Front end หน้าร้านหนังสือดิจิทัลภาษาไทยของกลุ่มธุรกิจเดียวกัน ประกอบด้วย ${brands.length} แบรนด์และ ${categories.length} หมวดเนื้อหา ไม่เปิดรับผู้ขายภายนอก ข้อความแนะนำแบรนด์มาจากคอนเซปต์ที่เจ้าของธุรกิจให้ไว้`,
-  '',
-  'เอกสารนี้สร้างอัตโนมัติจาก `dist/data.js` ด้วย `node scripts/generate-library-docs.mjs` ลำดับข้อมูลเป็นไปตามไฟล์ต้นทาง ไม่ใช่ลำดับความนิยม และไม่มีข้อมูลราคา ยอดขาย หรือคะแนนรีวิวที่ยืนยันแล้ว',
-  '',
-  '## สถานะของเว็บไซต์และขอบเขตข้อมูล',
-  '',
-  '- เป็น Front end ตัวอย่างสำหรับการเลือกหมวด ค้นหาและกรอง ดูรายละเอียด เปิดหน้าตัวอย่างอ่าน บันทึกรายการที่สนใจ และดูคอร์ส MANTRALO',
-  '- ยังไม่มีระบบบัญชีผู้ใช้หรือ authentication ไม่มีการชำระเงินจริง และไม่มีไฟล์หนังสือให้ดาวน์โหลดจริง',
-  '- ยังไม่มี DRM วิดีโอคอร์ส หรือการซิงก์ห้องสมุดข้ามอุปกรณ์ รายการที่เปิดอ่านและบันทึกไว้เก็บเป็น IDs ใน localStorage ของเบราว์เซอร์',
-  '- หน้าตัวอย่างอ่านใช้ข้อความแนะนำแบรนด์เพื่อแสดงการจัดหน้า ไม่ใช่ต้นฉบับหนังสือฉบับเต็ม',
-  '- ชื่อหนังสือและปกเป็นรายการตัวอย่าง (`sample: true`) ยังไม่ใช่หนังสือที่ยืนยันเผยแพร่หรือเปิดขายจริง ทุกสินค้ามี `price: null` ซึ่งหมายถึงยังไม่มีราคาจำหน่ายที่ระบุ ไม่ได้หมายถึงราคาเป็นศูนย์',
-  '- คำว่า “อ่านฟรี” “ฉบับเจาะลึก” และ “คอร์สเรียน” ในรายการด้านล่างอธิบายการเข้าถึงที่วางไว้ในดีไซน์ ไม่ใช่การยืนยันว่ามีหนังสือหรือหลักสูตรพร้อมให้บริการจริง',
-  '- คอร์ส MANTRALO วางโครงไว้ 12 บทเรียน แต่หัวข้อ ระยะเวลา รูปแบบบทเรียน และราคายังรอข้อมูลหลักสูตรจริง',
-  '- MUJEEN รวม mujeen.com และ mujeen.co.th เป็นแบรนด์เดียวกัน ใช้ชื่อ Etohcols และ MANTRALO ตามข้อมูลล่าสุด ไม่มี USBTHAILAND ในรายการแบรนด์นี้',
-  '',
-  `## หมวดเนื้อหา ${categories.length} หมวด`,
-  '',
-];
-
-for (const category of categories) {
-  lines.push(
-    `### ${text(category.name)}`,
-    '',
-    text(category.description),
-    '',
-    `ดูหมวด: [${text(category.name)}](${route(`catalog?category=${encodeURIComponent(category.id)}`)})`,
-    '',
-  );
-  if (!books.some(book => book.category === category.id)) {
-    lines.push('หมวดนี้ยังไม่มีรายการหนังสือในข้อมูลต้นทาง และยังไม่ได้ผูกกับแบรนด์ใด', '');
-  }
-}
-
-lines.push(`## แบรนด์ ${brands.length} แบรนด์`, '');
-
-for (const brand of brands) {
-  lines.push(
-    `### ${text(brand.name)} — ${text(brand.headline)}`,
-    '',
-    text(brand.intro),
-    '',
-    text(brand.closing),
-    '',
-    `หน้าร้าน: [${text(brand.name)}](${route(`brand/${encodeURIComponent(brand.id)}`)})`,
-    '',
-  );
-}
-
-lines.push(
-  `## รายการตัวอย่าง ${books.length} รายการ — ไม่ใช่รายการเปิดขายจริง`,
-  '',
-  'รายการทั้งหมดในตารางนี้มีสถานะ `sample: true` และ `price: null` ไม่มีราคาจำหน่ายที่ยืนยัน ชื่อหนังสือใช้แสดงแนวทางเนื้อหาและการจัดวาง Front end เท่านั้น',
-  '',
-  '| ชื่อรายการตัวอย่าง | แบรนด์ | หมวด | รูปแบบ | การเข้าถึงที่วางไว้ในดีไซน์ |',
-  '| --- | --- | --- | --- | --- |',
-);
-
-for (const book of books) {
-  const format = book.genre
-    ? `${formatNames[book.format] || book.format} / ${genreNames[book.genre] || book.genre}`
-    : formatNames[book.format] || book.format;
-  const access = book.access === 'free'
-    ? (book.format === 'catalog' ? 'แคตตาล็อกฟรี' : 'อ่านฟรี')
-    : book.format === 'course'
-      ? `คอร์ส ${book.lessons ?? ''} บทเรียน; ยังไม่เปิดขายจริง`
-      : 'อ่านตัวอย่าง / ซื้อฉบับเต็ม; ยังไม่เปิดขายจริง';
-  lines.push(`| ${[
-    book.title,
-    brandById.get(book.brand).name,
-    categoryById.get(book.category).name,
-    format,
-    access,
-  ].map(tableCell).join(' | ')} |`);
-}
-
-lines.push(
-  '',
-  '## ทางเข้าหลัก',
-  '',
-  `- [หน้าแรก](${canonicalUrl}/)`,
-  `- [หมวดหนังสือและตัวกรอง](${route('catalog')})`,
-  `- [รายการที่วางรูปแบบอ่านฟรี](${route('catalog?access=free')})`,
-  `- [แคตตาล็อก](${route('catalog?format=catalog')})`,
-  `- [แบรนด์ของเรา](${route('brands')})`,
-  `- [คอร์ส MANTRALO](${route('course')})`,
-  `- [ห้องสมุดของฉัน](${route('library')})`,
-  `- [วิธีใช้งาน](${route('help')})`,
-  '',
-);
-
-const outputPath = fileURLToPath(new URL('../dist/library.md', import.meta.url));
-await writeFile(outputPath, `${lines.join('\n').trimEnd()}\n`, 'utf8');
-console.log(`Generated dist/library.md: ${brands.length} brands, ${categories.length} categories, ${books.length} sample items.`);

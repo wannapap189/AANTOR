@@ -17,6 +17,11 @@ export function referralUrl(base,id,model){
   return u.href;
 }
 export function returnUrl(base,job){
+  if(job.via==='mee'&&validRef(job.ref)&&validJob(job.id)&&findProduct(job.model)){
+    const url=new URL('./',base)
+    url.hash='/collect?'+new URLSearchParams({ref:job.ref,id:job.id,model:job.model,qty:String(job.qty)})
+    return url.href
+  }
   const u=new URL('smartgift.html',base);
   u.hash='receive?'+new URLSearchParams({ref:job.ref,id:job.id,model:job.model,qty:String(job.qty)});
   return u.href;

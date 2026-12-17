@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#174c3c"/><path d="M10 12h9c3 0 5 2 5 5v20c0-4-3-5-6-5h-8V12Zm28 0h-9c-3 0-5 2-5 5v20c0-4 3-5 6-5h8V12Z" fill="none" stroke="#f6f8ed" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="106" height="106" viewBox="0 0 106 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="M &#226;&#128;&#162; Smile / color">
+<path id="Vector" d="M5.52085 47.4792C-5.52082 15.4584 26.5 -3.31248 46.375 15.4584L53 22.0834L59.625 15.4584C79.5 -3.31248 111.521 15.4584 100.479 47.4792L91.6459 73.9792C86.125 90.5417 70.6667 99.375 53 99.375C35.3334 99.375 19.875 90.5417 14.3542 73.9792L5.52085 47.4792Z" fill="#6526DC"/>
+<path id="Vector_2" d="M23.1875 61.8333L30.9167 34.2292L53 56.3125L75.0833 34.2292L82.8125 61.8333" stroke-width="11.925" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M38.6458 69.5625C48.2153 79.5 57.7847 79.5 67.3542 69.5625" stroke-width="9.05417" stroke-linecap="round" stroke="#FFCF38"/>
+</g>
+</svg>

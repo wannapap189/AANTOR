@@ -1,3 +1,5 @@
+import {rateFor,cash,calculate} from './affiliate-model.js'
+const exampleRate=rateFor('smartgift','note'), exampleFee=cash(calculate(2000000,0,exampleRate).fee)
 import { products, findProduct, validRef, validJob, makeId, referralUrl, returnUrl, receiptFrom, stages } from './smartgift-model.js';
 const main = document.querySelector('#main');
 const storage = 'smartgift-studio-v1';
@@ -18,13 +20,13 @@ function getRoute(){
   const [path,query]=location.hash.slice(1).split('?');
   return {path:path||'catalog',params:Object.fromEntries(new URLSearchParams(query))};
 }
-const link=(to,ref)=>'#'+to+(validRef(ref)?'?ref='+ref:'');
+const link=(to,ref)=>'#'+to+(validRef(ref)?'?ref='+ref+(getRoute().params.via==='mee'?'&via=mee':''):'');
 const btn=(href,label,soft=false)=>`<a class="action ${soft?'soft':''}" href="${esc(href)}">${esc(label)}</a>`;
 const photo=(p,extra='')=>`<div class="photo ${p.id} ${extra}" role="img" aria-label="ภาพประกอบ${esc(p.name)}"></div>`;
 const optionList=()=>products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
 const back=(path,label)=>`<a class="back" href="${esc(path)}">กลับ${esc(label)}</a>`;
 function catalog(ref){
-  return `<section class="hero"><div class="hero-copy"><h1>ของขวัญองค์กร<br>ในแบบแบรนด์คุณ</h1><p>เลือกแบบที่ชอบ ระบุจำนวนและงบประมาณ เพื่อเตรียมคำขอใบเสนอราคากับ SmartGift Thailand</p><div class="actions"><button class="action" data-products>เลือกรุ่นของขวัญ</button>${btn('#partner','แนะนำงานให้ SmartGift',true)}</div></div>${photo(products[1])}</section>${ref?`<p class="hint">คุณเปิดผ่านผู้แนะนำ <code>${ref}</code> ระบบจะใส่รหัสนี้ในคำขอให้</p>`:''}<section id="models"><div class="section-top"><h2 tabindex="-1">เลือกรุ่นของขวัญ</h2><span class="muted">3 รุ่นตัวอย่าง</span></div><div class="products">${products.map(p=>`<article>${photo(p)}<div><h3>${p.name}</h3><p>${p.description}</p>${btn(link('quote/'+p.id,ref),'ขอราคารุ่นนี้')}</div></article>`).join('')}</div></section>`;
+  return `<section class="hero"><div class="hero-copy"><h1>ของขวัญองค์กร<br>ในแบบแบรนด์คุณ</h1><p>เลือกแบบที่ชอบ ระบุจำนวนและงบประมาณ เพื่อเตรียมคำขอใบเสนอราคากับ SmartGift Thailand</p><div class="actions"><button class="action" data-products>เลือกรุ่นของขวัญ</button>${btn('#partner','แนะนำงานให้ SmartGift',true)}</div></div>${photo(products[1])}</section>${ref?`<p class="hint">คุณเปิดผ่านผู้แนะนำ <code>${ref}</code> รหัสนี้จะแนบกับคำขอ ผู้แนะนำอาจได้รับค่าคอมมิชชันเมื่อเกิดการซื้อ</p>`:''}<section id="models"><div class="section-top"><h2 tabindex="-1">เลือกรุ่นของขวัญ</h2><span class="muted">3 รุ่นตัวอย่าง</span></div><div class="products">${products.map(p=>`<article>${photo(p)}<div><h3>${p.name}</h3><p>${p.description}</p>${btn(link('quote/'+p.id,ref),'ขอราคารุ่นนี้')}</div></article>`).join('')}</div></section>`;
 }
 function quote(p,ref){
   if(!p)return missing();
@@ -34,21 +36,21 @@ function quote(p,ref){
   <label class="field">รายละเอียดเพิ่มเติม<textarea name="details" rows="3" maxlength="800" placeholder="${p.option}"></textarea></label>
   <label class="field">ชื่อองค์กรหรือชื่อโครงการ<input name="org" required maxlength="100" placeholder="ใช้ชื่อสมมติสำหรับการทดลอง"></label>
   <label class="field">ช่องทางติดต่อกลับ (ถ้าต้องการ)<input name="contact" maxlength="140" placeholder="อีเมลหรือเบอร์โทรสำหรับใส่ในสรุป"></label>
-  <p class="hint">${ref?'รหัสผู้แนะนำ '+ref+' · ':''}ข้อมูลจะเก็บบนเครื่องนี้ คุณจะได้ตรวจสรุปก่อนเลือกส่งให้ทีมด้วยตัวเอง</p>
+  <p class="hint">${ref?'รหัสผู้แนะนำ '+ref+' · ผู้แนะนำอาจได้รับค่าคอมมิชชันหากเกิดการซื้อ · ':''}ข้อมูลจะเก็บบนเครื่องนี้ คุณจะได้ตรวจสรุปก่อนเลือกส่งให้ทีมด้วยตัวเอง</p>
   <div class="actions"><button class="action" type="submit">สร้างคำขอและดูสรุป</button></div></form>
   <aside class="panel">${photo(p,'smallpic')}<h3>${p.name}</h3><p>${p.description}</p><p class="muted">ภาพและรายละเอียดเป็นแนวทางสำหรับคุยแบบกับทีมผลิต</p></aside></div>`;
 }
 function localDay(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
 function partner(){
   const id=myCode();
-  return `<h1>แนะนำงานให้ SmartGift</h1><p class="lead">ส่งลิงก์ให้ผู้ซื้อกรอกโจทย์เอง รหัสของคุณจะติดไปกับคำขอราคา</p><div class="layout"><section class="panel"><h2>สร้างลิงก์ของคุณ</h2><label class="field">หน้าที่ให้ลูกค้าเปิด<select id="link-model"><option value="">ของขวัญทุกรุ่น</option>${optionList()}</select></label><label class="field">ลิงก์แนะนำ<input readonly id="share-url" value="${esc(referralUrl(location.href,id,''))}"></label><div class="actions"><button class="action" data-send="ref">แชร์ลิงก์</button><button class="action soft" data-copy="ref">คัดลอกลิงก์</button></div></section>
+  return `<h1>แนะนำงานให้ SmartGift</h1><p class="hint">ต้องการ QR และรายได้รวมทุกร้าน <a href="./#/promote/smartgift">สร้างลิงก์ใน MEE Affiliate</a> · <a href="./#/partner?tab=income">ดูรายได้</a></p><p class="lead">ส่งลิงก์ให้ผู้ซื้อกรอกโจทย์เอง รหัสของคุณจะติดไปกับคำขอราคา</p><div class="layout"><section class="panel"><h2>สร้างลิงก์ของคุณ</h2><label class="field">หน้าที่ให้ลูกค้าเปิด<select id="link-model"><option value="">ของขวัญทุกรุ่น</option>${optionList()}</select></label><label class="field">ลิงก์แนะนำ<input readonly id="share-url" value="${esc(referralUrl(location.href,id,''))}"></label><div class="actions"><button class="action" data-send="ref">แชร์ลิงก์</button><button class="action soft" data-copy="ref">คัดลอกลิงก์</button></div></section>
   <aside class="panel"><h2>รหัสผู้แนะนำของคุณ</h2><p><code>${id}</code></p><p class="muted">รหัสนี้เก็บในเบราว์เซอร์นี้ เมื่อลูกค้าส่งลิงก์สรุปงานกลับมา ให้เปิดด้วยเบราว์เซอร์เดิมเพื่อนำงานเข้ารายการ</p><div class="actions">${btn('#jobs','ดูงานที่แนะนำ',true)}</div></aside></div>
   <section><h2>ก่อนแนะนำงานแรก</h2><p>อ่านเงื่อนไขงานซ้ำ การยกเลิก ฐานคำนวณ และจังหวะการจ่ายก่อนส่งลิงก์</p><a href="#terms">ดูกติกาคอมมิชชันฉบับทดลอง</a></section>`;
 }
 function terms(){return `<div class="reading"><h1>กติกาคอมมิชชัน</h1><p class="hint">เงื่อนไขตัวอย่างสำหรับทดลองใช้หน้าระบบ อัตราและรอบจ่ายจริงรอ SmartGift ประกาศก่อนรับงานเชิงพาณิชย์</p>
   ${[['งานที่นำมาพิจารณา','ลูกค้าเปิดลิงก์ที่มีรหัสผู้แนะนำและบันทึกคำขอ ทีมต้องยืนยันการรับงานและสิทธิ์ของผู้แนะนำก่อนออกใบเสนอราคา'],
   ['ถ้ามีผู้แนะนำงานซ้ำ','ใช้เลขคำขอและเวลารับบรีฟตรวจว่าเป็นลูกค้าและโครงการเดียวกัน ทีมแจ้งผลพร้อมเหตุผลก่อนนับคอมมิชชัน'],
-  ['คิดค่าตอบแทนอย่างไร','ตัวอย่างวิธีคิด: ยอดสินค้าสุทธิที่เข้าเกณฑ์ × อัตราที่ตกลงเฉพาะงาน เช่น ฐาน 20,000 บาท × 5% = 1,000 บาท ตัวเลขนี้ใช้สาธิตเท่านั้น ทีมต้องระบุอัตรา ฐาน ภาษี ค่าขนส่ง และส่วนลดให้ชัดในแต่ละงาน'],
+  ['คิดค่าตอบแทนอย่างไร','ตัวอย่างวิธีคิด: ยอดสินค้าสุทธิที่เข้าเกณฑ์ × อัตราที่ตกลงเฉพาะงาน เช่น สมุดโน้ตพิมพ์โลโก้ ฐาน 20,000 บาท × '+exampleRate+'% = '+exampleFee+' บาท ตัวเลขนี้ใช้สาธิตเท่านั้น ทีมต้องระบุอัตรา ฐาน ภาษี ค่าขนส่ง และส่วนลดให้ชัดในแต่ละงาน'],
   ['เมื่อไรจึงได้รับเงิน','ในขั้นตอนตัวอย่าง เมื่อลูกค้าชำระครบและทีมตรวจยอดแล้ว จึงอนุมัติค่าตอบแทน แจ้งรอบโอน และบันทึกการจ่าย ผู้แนะนำตรวจยอดเข้าก่อนยืนยันว่าได้รับเงิน'],
   ['ยกเลิกหรือคืนเงิน','พักการอนุมัติและตรวจยอดที่ได้รับจริง ทีมแจ้งยอดปรับปรุงและเหตุผลให้ผู้แนะนำทราบก่อนจ่าย']].map(([title,body])=>`<article><h2>${title}</h2><p>${body}</p></article>`).join('')}
   <div class="actions">${btn('#partner','สร้างลิงก์แนะนำ')}${btn('#example/0','ดูตัวอย่างติดตามงาน',true)}</div></div>`;}
@@ -72,7 +74,7 @@ function jobs(){
 }
 function example(i){
   i=Number(i);if(!Number.isInteger(i)||i<0||i>=stages.length)return missing();
-  const stepsInfo=['ผู้ซื้อบันทึกบรีฟสมุดพิมพ์โลโก้ 200 เล่ม','ทีมตรวจบรีฟและรับรองรหัสผู้แนะนำ','ทีมส่งราคาสำหรับแบบที่ตกลงให้ผู้ซื้อ','ทีมตรวจรับยอดเงินค่าสินค้าแล้ว','ตัวอย่างยอดอนุมัติ 1,000 บาท จากฐาน 20,000 บาท × 5%','ทีมบันทึกว่าโอนค่าคอมมิชชันตัวอย่าง 1,000 บาท','ผู้แนะนำตรวจยอดเข้าบัญชี 1,000 บาทและยืนยันรับเงิน'];
+  const stepsInfo=['ผู้ซื้อบันทึกบรีฟสมุดพิมพ์โลโก้ 200 เล่ม','ทีมตรวจบรีฟและรับรองรหัสผู้แนะนำ','ทีมส่งราคาสำหรับแบบที่ตกลงให้ผู้ซื้อ','ทีมตรวจรับยอดเงินค่าสินค้าแล้ว','ตัวอย่างยอดอนุมัติ '+exampleFee+' บาท จากฐาน 20,000 บาท × '+exampleRate+'%','ทีมบันทึกว่าโอนค่าคอมมิชชันตัวอย่าง '+exampleFee+' บาท','ผู้แนะนำตรวจยอดเข้าบัญชี '+exampleFee+' บาทและยืนยันรับเงิน'];
   return `${back('#jobs','ไปงานของฉัน')}<h1>เส้นทางค่าคอมมิชชัน</h1><p class="hint">งานสมมติสำหรับดูตัวอย่างแต่ละขั้น · ไม่มีการจ่ายเงินจริง</p><div class="layout"><section class="panel"><p>สมุดพิมพ์โลโก้ · 200 เล่ม</p><h2>${stages[i]}</h2><p>${stepsInfo[i]}</p><div class="actions">${i<6?btn('#example/'+(i+1),'ดูขั้นถัดไป'):btn('#jobs','กลับไปติดตามงาน')}${i>0?btn('#example/'+(i-1),'ขั้นก่อนหน้า',true):''}</div></section><aside class="panel"><h2>ลำดับสถานะ</h2><ol class="steps">${stages.map((s,k)=>`<li class="${k<=i?'done':''}" ${k===i?'aria-current="step"':''}><a href="#example/${k}">${s}</a></li>`).join('')}</ol></aside></div>`;
 }
 function receive(params){
@@ -94,6 +96,8 @@ function render(){
     if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page');
     if(a.hash.startsWith('#catalog'))a.href=link('catalog',ref);
   }
+  const selected=document.querySelector('header nav [aria-current="page"]')
+  if(selected)selected.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
   document.title=(main.querySelector('h1')?.textContent||'SmartGift')+' | SmartGift Thailand';notice('');window.scrollTo(0,0);
 }
 main.addEventListener('change',e=>{if(e.target.id==='link-model')document.querySelector('#share-url').value=referralUrl(location.href,myCode(),e.target.value);});
@@ -103,7 +107,7 @@ main.addEventListener('submit',e=>{
   if(!form.reportValidity())return;
   const {path,params}=getRoute(),model=path.split('/')[1],data=Object.fromEntries(new FormData(form));
   if(!data.org.trim()){form.elements.org.setCustomValidity('กรุณาระบุชื่อองค์กรหรือโครงการ');form.elements.org.reportValidity();return;}
-  const j={...data,model,id:makeId('SGQ'),qty:Number(data.qty),ref:validRef(params.ref)?params.ref:''};
+  const j={...data,model,id:makeId('SGQ'),qty:Number(data.qty),ref:validRef(params.ref)?params.ref:'',via:params.via==='mee'?'mee':''};
   memory.jobs.unshift(j);save();location.hash='job/'+j.id;
 });
 main.addEventListener('input',e=>{if(e.target.name==='org')e.target.setCustomValidity('');});

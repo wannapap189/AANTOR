@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { books, brands, categories } from '../dist/data.js';
+import { books, brands, categories, publishers } from '../dist/data.js';
 import { filterBooks, normalizeLibrary } from '../dist/catalog.js';
 
 test('catalog preserves eight confirmed brands and sample-only inventory',()=>{
@@ -11,7 +11,7 @@ test('catalog preserves eight confirmed brands and sample-only inventory',()=>{
   assert.ok(brands.some(brand=>brand.name==='MANTRALO'));
   assert.ok(!brands.some(brand=>/USBTHAILAND|Chakra/i.test(brand.name)));
   for(const book of books){
-    assert.ok(brands.some(brand=>brand.id===book.brand));
+    assert.ok(publishers.some(brand=>brand.id===book.brand));
     assert.ok(categories.some(category=>category.id===book.category));
     assert.equal(book.sample,true);
     assert.equal(book.price,null);
